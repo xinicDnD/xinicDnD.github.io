@@ -2,6 +2,9 @@
 
 const key = 'hernan-errante-v1';
 const attributes = ['Fuerza', 'Destreza', 'Constitución', 'Inteligencia', 'Sabiduría', 'Carisma'];
+const attributeIcons = ['✊', '🪶', '🛡', '📖', '👁', '🎭'];
+const weaponIcons = { dagger: '🗡', crossbow: '🏹', sword: '⚔', bow: '🏹', other: '⚒' };
+const icon = symbol => `<span class="sheet-icon" aria-hidden="true">${symbol}</span>`;
 const skills = [['Atletismo', 0], ['Acrobacias', 1], ['Juego de manos', 1], ['Sigilo', 1],
   ['Arcana', 3], ['Historia', 3], ['Investigación', 3], ['Naturaleza', 3], ['Religión', 3],
   ['Medicina', 4], ['Percepción', 4], ['Perspicacia', 4], ['Supervivencia', 4],
@@ -179,7 +182,7 @@ function combat() {
   return `${portrait()}<section><h2>Tiradas de combate</h2>
       ${rollModeControl()}
       ${action('initiative', 'Iniciativa')}
-      ${state.weapons.map((weapon, index) => `<div class="weapon-card"><h3>${escape(weapon.name)}${weapon.quantity > 1 ? ' ×' + weapon.quantity : ''}${state.equipped === index ? ' · Equipada' : ''}</h3>
+      ${state.weapons.map((weapon, index) => `<div class="weapon-card"><h3>${icon(weaponIcons[weapon.artwork])} ${escape(weapon.name)}${weapon.quantity > 1 ? ' ×' + weapon.quantity : ''}${state.equipped === index ? ' · Equipada' : ''}</h3>
         <p>${escape([weapon.type, weapon.range].filter(Boolean).join(' · '))}</p><div class="row">
         ${action('attack', 'Ataque ' + signed(weapon.attack), `data-index="${index}"`)}
         ${action('damage', 'Daño ' + escape(weapon.damage), `data-index="${index}" ${disabled(!weapon.damage)}`)}
@@ -216,7 +219,7 @@ function abilityCards() {
   return state.scores.map((score, index) => {
     const label = attributes[index];
     const saveBonus = mod(score) + (state.saves[index] ? state.prof : 0);
-    return `<article class="ability-card"><div class="ability-score"><h3>${label}</h3><strong>${score}</strong>
+    return `<article class="ability-card"><div class="ability-score">${icon(attributeIcons[index])}<h3>${label}</h3><strong>${score}</strong>
       ${action('ability', signed(mod(score)), `data-index="${index}" aria-label="Tirar ${label} ${signed(mod(score))}"`)}
     </div><div class="ability-rolls">
       ${action('saving', `Salvación <strong>${signed(saveBonus)}</strong>`, `class="skill-roll" data-index="${index}" aria-label="Salvación de ${label} ${signed(saveBonus)}"`)}
@@ -281,7 +284,7 @@ function weaponForm(weapon, index) {
 const views = {
   combat, sheet,
   weapons: () => `<section><h2>Armas</h2>
-    ${state.weapons.map((weapon, index) => `<div class="weapon-card"><h3>${escape(weapon.name)} ×${weapon.quantity}</h3>
+    ${state.weapons.map((weapon, index) => `<div class="weapon-card"><h3>${icon(weaponIcons[weapon.artwork])} ${escape(weapon.name)} ×${weapon.quantity}</h3>
       <p>Ataque ${signed(weapon.attack)} · Daño ${escape(weapon.damage || '—')}${weapon.range ? ' · ' + escape(weapon.range) : ''}</p>
       ${action('equip', state.equipped === index ? 'Desequipar' : 'Equipar', `data-index="${index}" aria-pressed="${state.equipped === index}"`)}
       <details><summary>Editar ${escape(weapon.name)}</summary>${weaponForm(weapon, index)}</details></div>`).join('')}</section>

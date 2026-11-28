@@ -74,6 +74,8 @@ fieldset { min-width: 0; }
 .portrait-weapon.crossbow::before { content: ''; position: absolute; top: -2%; left: -155%; width: 410%; height: 35%; border-top: 4px solid #9b7543; border-radius: 50%; }
 .portrait-weapon.bow { width: 27%; border: 0; border-left: 2px solid #cfba91; border-right: 5px solid #a47243; border-radius: 0 85% 85% 0; background: none; }
 .portrait-panel a { color: #703723; }
+.sheet-icon { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid #b49461; border-radius: 50%; background: #f3dfb4; font: 1rem/1 system-ui, sans-serif; vertical-align: middle; }
+.ability-score .sheet-icon { justify-self: center; }
 progress { width: 100%; accent-color: #703723; }
 summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 li { margin-block: .45rem; overflow-wrap: anywhere; }
