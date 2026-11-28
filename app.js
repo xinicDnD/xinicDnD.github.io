@@ -103,8 +103,9 @@ function combat() {
 }
 
 function history() {
-  return `<details><summary>Historial (${state.history.length})</summary><ol>${state.history.map(entry =>
-    `<li>${escape(new Date(entry.date).toLocaleString('es-ES'))} · ${escape(entry.message)}</li>`).join('')}</ol></details>`;
+  return `<details id="history"><summary>Historial (${state.history.length})</summary><ol>${state.history.map((entry, index) =>
+    `<li><div class="history-entry"><span>${escape(new Date(entry.date).toLocaleString('es-ES'))} · ${escape(entry.message)}</span>
+      ${action('remove-history', 'Borrar', `data-index="${index}" aria-label="Borrar entrada: ${escape(entry.message)}"`)}</div></li>`).join('')}</ol></details>`;
 }
 
 function sheet() {
@@ -147,9 +148,9 @@ function render() {
   const focused = document.activeElement;
   const actionName = focused?.dataset.action;
   const index = focused?.dataset.index;
-  const showHistory = page.querySelector('details[open] ol');
+  const showHistory = page.querySelector('#history[open]');
   page.innerHTML = views[tab]();
-  if (showHistory) page.querySelector('details:has(ol)')?.setAttribute('open', '');
+  if (showHistory) page.querySelector('#history')?.setAttribute('open', '');
   tabs.forEach(button => {
     if (button.dataset.tab === tab) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -320,6 +321,18 @@ page.addEventListener('click', event => {
       state.weapons.splice(index, 1);
       message = 'Arma eliminada · ' + weapon.name;
       break;
+    case 'remove-history': {
+      const entry = state.history[index];
+      if (!entry || !confirm('¿Borrar esta entrada del historial? Los PG y recursos se conservan.')) return;
+      state.history.splice(index, 1);
+      status.textContent = 'Entrada borrada del historial.';
+      save();
+      render();
+      const nextIndex = Math.min(index, state.history.length - 1);
+      const next = page.querySelector(`[data-action="remove-history"][data-index="${nextIndex}"]`);
+      (next || page.querySelector('#history summary')).focus({ preventScroll: true });
+      return;
+    }
     case 'export': {
       const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
       const link = document.createElement('a');

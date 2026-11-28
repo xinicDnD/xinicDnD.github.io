@@ -28,4 +28,6 @@ aside:empty { padding: 0; }
 progress { width: 100%; accent-color: #703723; }
 summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 li { margin-block: .45rem; overflow-wrap: anywhere; }
+.history-entry { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.history-entry span { min-width: 0; }
 :focus-visible { outline: 3px solid #216875; outline-offset: 2px; }
