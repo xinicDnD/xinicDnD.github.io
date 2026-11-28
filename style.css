@@ -38,6 +38,42 @@ aside:empty { padding: 0; }
 .skill-roll { display: flex; align-items: center; justify-content: space-between; gap: .3rem; text-align: start; }
 html { scroll-padding-top: 8rem; scroll-padding-bottom: 7rem; }
 main:focus { outline: none; }
+#inspiration { display: block; width: 100%; margin-top: .4rem; }
+#inspiration[aria-pressed=true] { color: #fff5de; background: #703723; }
+.vitals { scroll-margin-top: 0; }
+html { scroll-padding-top: 12rem; }
+.abilities { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.ability-card, .sheet-metrics > div, .weapon-card, fieldset { border: 3px double #856743; border-radius: .5rem; }
+.ability-card { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); align-items: start; gap: .45rem; }
+.ability-score, .ability-rolls { display: grid; gap: .25rem; }
+.ability-score { padding: .35rem; border: 1px solid #c5a879; border-radius: .35rem; }
+.ability-score > strong { font: bold 1.6rem Georgia, serif; }
+.sheet-metrics > div { padding: .4rem; }
+.sheet-metrics strong { display: block; }
+.skill-roll { width: 100%; font-size: .88rem; }
+.weapon-card { padding: .7rem; margin-block: .55rem; }
+.weapon-card h3, .weapon-card p { margin: 0 0 .4rem; }
+.weapon-card details { margin: .5rem 0 0; }
+fieldset { min-width: 0; }
+.portrait-panel { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .75rem; align-items: center; }
+.portrait { margin: 0; }
+.portrait figcaption { font-size: .75rem; overflow-wrap: anywhere; }
+.portrait-art { position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; border: 3px double #856743; border-radius: .5rem; background: #35251a; }
+.portrait-art img { position: absolute; width: 269.5%; max-width: none; height: auto; inset: -24% auto auto 0; }
+.portrait-level { position: absolute; z-index: 1; top: .2rem; left: .2rem; padding: .15rem .3rem; background: #2e2118; color: #fff5de; border-radius: .2rem; font-size: .72rem; }
+.level-2 .portrait-art { border-color: #aa7334; }
+.level-3 .portrait-art { border-color: #426674; }
+.level-4 .portrait-art { border-color: #743c63; }
+.portrait-armor { position: absolute; inset: 66% 15% -8% 21%; clip-path: polygon(0 18%, 25% 0, 49% 25%, 75% 0, 100% 18%, 83% 100%, 17% 100%); opacity: .92; }
+.portrait-armor.leather { background: repeating-linear-gradient(110deg, #5b2c1a 0 7px, #996442 8px 10px); }
+.portrait-armor.chain { background: radial-gradient(circle, #90897f 25%, #3a3735 42%, #6a6660 62%); background-size: 6px 6px; }
+.portrait-armor.plate { background: repeating-linear-gradient(162deg, #575f62 0 7px, #c8c8bc 8px 13px, #737c81 14px 19px); }
+.portrait-weapon { position: absolute; right: 13%; bottom: -15%; width: 10%; height: 61%; transform: rotate(28deg); background: #623a20; border: 1px solid #201811; box-shadow: 1px 1px 2px #24180f; }
+.portrait-weapon.dagger, .portrait-weapon.sword { background: linear-gradient(90deg, #62676b, #ddd6c1, #697379); clip-path: polygon(50% 0, 80% 68%, 100% 68%, 100% 77%, 65% 77%, 65% 100%, 35% 100%, 35% 77%, 0 77%, 0 68%, 20% 68%); }
+.portrait-weapon.dagger { height: 45%; bottom: -2%; }
+.portrait-weapon.crossbow::before { content: ''; position: absolute; top: -2%; left: -155%; width: 410%; height: 35%; border-top: 4px solid #9b7543; border-radius: 50%; }
+.portrait-weapon.bow { width: 27%; border: 0; border-left: 2px solid #cfba91; border-right: 5px solid #a47243; border-radius: 0 85% 85% 0; background: none; }
+.portrait-panel a { color: #703723; }
 progress { width: 100%; accent-color: #703723; }
 summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 li { margin-block: .45rem; overflow-wrap: anywhere; }

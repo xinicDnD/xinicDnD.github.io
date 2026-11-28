@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#221812">
 <title>Hernán el Errante</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=paper">
 <header><p>PÍCARO · D&D 2024</p><h1>Hernán el Errante</h1></header>
 <div class="vitals" aria-label="Controles rápidos de combate">
   <div class="vitals-summary">
@@ -16,6 +16,7 @@
     <button class="primary" name="change" value="-1">Recibir daño</button>
     <button name="change" value="1">Curar</button>
   </form>
+  <button id="inspiration" type="button" aria-pressed="false">Inspiración</button>
 </div>
 <nav aria-label="Secciones">
   <button data-tab="combat">Combate</button><button data-tab="sheet">Personaje</button>
@@ -23,5 +24,5 @@
 </nav>
 <main id="page" tabindex="-1"></main>
 <aside id="status" role="status"></aside>
-<script src="app.js" defer></script>
+<script src="app.js?v=paper" defer></script>
 </html>
