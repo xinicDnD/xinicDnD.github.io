@@ -137,12 +137,8 @@ function save(message) {
     state.history.unshift({ date: new Date().toISOString(), message });
     state.history.length = Math.min(state.history.length, 300);
   }
-  try {
-    localStorage.setItem(key, JSON.stringify(state));
-    if (message) status.textContent = message;
-  } catch {
-    status.textContent = 'No se pudo guardar. Exporta una copia desde el Diario.';
-  }
+  if (message) status.textContent = message;
+  scheduleCloudSave();
 }
 
 const action = (name, label, extra = '') => `<button type="button" data-action="${name}" ${extra}>${label}</button>`;
@@ -447,7 +443,6 @@ page.addEventListener('submit', event => {
   save(message);
   render();
 });
-
 page.addEventListener('input', event => {
   const note = event.target.dataset.note;
   if (note) {
@@ -606,5 +601,3 @@ page.addEventListener('click', event => {
   save(message);
   render();
 });
-
-render();

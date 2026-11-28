@@ -76,6 +76,10 @@ fieldset { min-width: 0; }
 .portrait-panel a { color: #703723; }
 .sheet-icon { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid #b49461; border-radius: 50%; background: #f3dfb4; font: 1rem/1 system-ui, sans-serif; vertical-align: middle; }
 .ability-score .sheet-icon { justify-self: center; }
+[hidden] { display: none !important; }
+.profile-login { max-width: 28rem; margin: 1rem auto; }
+.profile-bar { max-width: 48rem; margin: auto; padding: .45rem 1rem; color: #f8e7c3; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.profile-bar span { margin-right: auto; font-size: .84rem; }
 progress { width: 100%; accent-color: #703723; }
 summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 li { margin-block: .45rem; overflow-wrap: anywhere; }

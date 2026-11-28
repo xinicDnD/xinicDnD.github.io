@@ -4,8 +4,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#221812">
 <title>Hernán el Errante</title>
-<link rel="stylesheet" href="style.css?v=icons">
+<link rel="stylesheet" href="style.css?v=profile">
 <header><p>PÍCARO · D&D 2024</p><h1>Hernán el Errante</h1></header>
+<section class="profile-login" id="profile-login">
+  <h2>Iniciar sesión</h2>
+  <form id="login" method="post">
+    <label>Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+    <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary" disabled>Entrar</button>
+  </form>
+  <p id="login-status" role="status">Conectando con Supabase…</p>
+</section>
+<div id="private-sheet" hidden inert>
+<div class="profile-bar">
+  <span id="sync-status" role="status"></span>
+  <button id="retry-sync" type="button" hidden>Reintentar</button>
+  <button id="load-cloud" type="button" hidden>Cargar versión guardada</button>
+  <button id="sign-out" type="button">Cerrar sesión</button>
+</div>
 <div class="vitals" aria-label="Controles rápidos de combate">
   <div class="vitals-summary">
     <strong id="hp"></strong><span id="defenses"></span>
@@ -24,5 +40,8 @@
 </nav>
 <main id="page" tabindex="-1"></main>
 <aside id="status" role="status"></aside>
-<script src="app.js?v=icons" defer></script>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+<script src="app.js?v=profile" defer></script>
+<script src="profile.js?v=1" defer></script>
 </html>

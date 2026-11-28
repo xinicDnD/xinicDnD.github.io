@@ -1,8 +1,8 @@
 # Hernán el Errante
 
-Ficha de pícaro para D&D 2024, pensada para usar durante la partida desde el móvil. Abre `index.html` para usarla localmente. GitHub Pages sirve la raíz de `main`.
+Ficha de pícaro para D&D 2024, pensada para usar durante la partida desde el móvil. GitHub Pages sirve la raíz de `main`. Accede con el correo y la contraseña del usuario autorizado en Supabase.
 
-La ficha se guarda en el navegador. Usa **Diario → Exportar ficha** para conservar una copia o trasladarla a otro dispositivo.
+La ficha se sincroniza con Supabase. El primer dispositivo que inicia sesión incorpora su ficha local anterior si todavía no existe una ficha en la nube. Usa **Diario → Exportar ficha** para conservar una copia independiente. La tabla y sus permisos se definen en `supabase-setup.sql`.
 
 La ficha de papel aporta las dagas, la ballesta, los atributos, las competencias y el trasfondo. Revisa la variante y el alcance de la ballesta en **Armas**. Los descansos usan el tiempo de la partida.
 
