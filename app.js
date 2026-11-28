@@ -16,6 +16,10 @@ const initial = {
 };
 const page = document.querySelector('#page');
 const status = document.querySelector('#status');
+const healthForm = document.querySelector('#health');
+const hp = document.querySelector('#hp');
+const hpBar = document.querySelector('#hp-bar');
+const defenses = document.querySelector('#defenses');
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -72,15 +76,20 @@ const field = (name, label, value, min, max) => `<label>${label}<input name="${n
 const option = (value, label, selected) => `<option value="${value}" ${value === selected ? 'selected' : ''}>${label}</option>`;
 const disabled = condition => condition ? 'disabled' : '';
 
+function rollModeControl() {
+  return `<label>Modo de d20<select id="mode">${option('normal', 'Normal', mode)}${option('adv', 'Ventaja', mode)}${option('dis', 'Desventaja', mode)}</select></label>`;
+}
+
+function renderVitals() {
+  hp.textContent = `${state.hp} / ${state.max} PG`;
+  hpBar.max = state.max;
+  hpBar.value = state.hp;
+  defenses.textContent = `CA ${state.ac} · Iniciativa ${signed(state.initiative)}`;
+}
+
 function combat() {
-  return `<section><h2>Puntos de golpe</h2><div class="health">${state.hp} / ${state.max}</div>
-    <progress aria-label="Puntos de golpe" value="${state.hp}" max="${state.max}"></progress>
-    <p>CA ${state.ac} · Iniciativa ${signed(state.initiative)}</p>
-    <form class="row" data-form="health">${field('amount', 'Cantidad de PG', 1, 1, 999)}
-      <button class="primary" name="change" value="-1">Recibir daño</button><button name="change" value="1">Curar</button>
-    </form></section>
-    <section><h2>Tiradas de combate</h2>
-      <label>Modo de d20<select id="mode">${option('normal', 'Normal', mode)}${option('adv', 'Ventaja', mode)}${option('dis', 'Desventaja', mode)}</select></label>
+  return `<section><h2>Tiradas de combate</h2>
+      ${rollModeControl()}
       ${action('initiative', 'Iniciativa')}
       ${state.weapons.map((weapon, index) => `<h3>${escape(weapon.name)}</h3><div class="row">
         ${action('attack', 'Ataque ' + signed(weapon.attack), `data-index="${index}"`)}
@@ -108,8 +117,24 @@ function history() {
       ${action('remove-history', 'Borrar', `data-index="${index}" aria-label="Borrar entrada: ${escape(entry.message)}"`)}</div></li>`).join('')}</ol></details>`;
 }
 
+function abilityCards() {
+  return state.scores.map((score, index) => {
+    const label = attributes[index];
+    return `<div class="ability-card"><h3>${label}</h3><strong>${score}</strong>
+      ${action('ability', signed(mod(score)), `data-index="${index}" aria-label="Tirar ${label} ${signed(mod(score))}"`)}
+    </div>`;
+  }).join('');
+}
+
 function sheet() {
-  return `<section><h2>Ficha de personaje</h2><form data-form="sheet"><div class="grid">
+  return `<section><h2>Personaje · nivel ${state.level}</h2>
+    ${rollModeControl()}<div class="grid abilities">${abilityCards()}</div>
+    </section><section><h2>Habilidades</h2>
+    <div class="grid">${skills.map(([label, ability], index) => {
+      const bonus = signed(mod(state.scores[ability]) + state.ranks[index] * state.prof);
+      return action('skill', `${label} <strong>${bonus}</strong>`, `class="skill-roll" data-index="${index}"`);
+    }).join('')}</div></section>
+    <details><summary>Editar ficha y competencias</summary><form data-form="sheet"><div class="grid">
     ${field('level', 'Nivel de pícaro', state.level, 1, 20)}${field('max', 'PG máximos', state.max, 1, 999)}
     ${field('ac', 'Clase de armadura', state.ac, 0, 99)}${field('initiative', 'Iniciativa', state.initiative, -30, 30)}
     ${field('prof', 'Competencia', state.prof, 0, 9)}${field('sneak', 'Furtivo (d6)', state.sneak, 0, 10)}
@@ -118,10 +143,9 @@ function sheet() {
     <h3>Habilidades</h3><p>Configura las competencias que confirmes en mesa. Los valores iniciales usan solo el atributo.</p>
     <div class="grid">${skills.map(([label, ability], index) => `<div><label>${label}<select name="rank${index}">
       ${option(0, 'Por confirmar / base', state.ranks[index])}${option(1, 'Competencia', state.ranks[index])}
-      ${option(2, 'Pericia', state.ranks[index])}</select></label>
-      ${action('skill', 'Tirar ' + signed(mod(state.scores[ability]) + state.ranks[index] * state.prof), `data-index="${index}" aria-label="Tirar ${label}"`)}</div>`).join('')}</div>
+      ${option(2, 'Pericia', state.ranks[index])}</select></label></div>`).join('')}</div>
     <label>Otras competencias y rasgos<textarea name="profNotes">${escape(state.profNotes)}</textarea></label>
-    <button class="primary">Guardar ficha</button></form></section>`;
+    <button class="primary">Guardar ficha</button></form></details>`;
 }
 
 function weaponForm(weapon, index) {
@@ -145,6 +169,7 @@ const views = {
 };
 
 function render() {
+  renderVitals();
   const focused = document.activeElement;
   const actionName = focused?.dataset.action;
   const index = focused?.dataset.index;
@@ -184,20 +209,28 @@ tabs.forEach(button => button.addEventListener('click', () => {
   tab = button.dataset.tab;
   render();
   window.scrollTo(0, 0);
+  page.focus({ preventScroll: true });
 }));
+
+healthForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(healthForm, event.submitter);
+  const change = Number(data.get('change'));
+  if (![-1, 1].includes(change)) return;
+  const before = state.hp;
+  state.hp = Math.max(0, Math.min(state.max, before + change * Number(data.get('amount'))));
+  save(`${change < 0 ? 'Daño' : 'Curación'} · ${Math.abs(state.hp - before)} PG · ${state.hp}/${state.max}`);
+  healthForm.reset();
+  if (tab === 'combat' || tab === 'journal') render();
+  else renderVitals();
+});
 
 page.addEventListener('submit', event => {
   event.preventDefault();
   const form = event.target;
   const data = new FormData(form, event.submitter);
   let message;
-  if (form.dataset.form === 'health') {
-    const before = state.hp;
-    const change = Number(data.get('change'));
-    if (![-1, 1].includes(change)) return;
-    state.hp = Math.max(0, Math.min(state.max, before + change * Number(data.get('amount'))));
-    message = `${change < 0 ? 'Daño' : 'Curación'} · ${Math.abs(state.hp - before)} PG · ${state.hp}/${state.max}`;
-  } else if (form.dataset.form === 'sheet') {
+  if (form.dataset.form === 'sheet') {
     const oldLevel = state.level;
     const oldProf = state.prof;
     for (const fieldName of ['level', 'max', 'ac', 'initiative', 'prof', 'sneak']) state[fieldName] = Number(data.get(fieldName));
@@ -259,10 +292,13 @@ page.addEventListener('click', event => {
     case 'initiative':
       message = rollD20('Iniciativa', state.initiative);
       break;
+    case 'ability':
+      save(rollD20(attributes[index], mod(state.scores[index])));
+      return;
     case 'skill': {
       const [label, ability] = skills[index];
-      message = rollD20(label, mod(state.scores[ability]) + state.ranks[index] * state.prof);
-      break;
+      save(rollD20(label, mod(state.scores[ability]) + state.ranks[index] * state.prof));
+      return;
     }
     case 'attack':
       message = rollD20(weapon.name, weapon.attack, true);

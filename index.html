@@ -6,11 +6,22 @@
 <title>Hernán el Errante</title>
 <link rel="stylesheet" href="style.css">
 <header><p>PÍCARO · D&D 2024</p><h1>Hernán el Errante</h1></header>
+<div class="vitals" aria-label="Controles rápidos de combate">
+  <div class="vitals-summary">
+    <strong id="hp"></strong><span id="defenses"></span>
+    <progress id="hp-bar" aria-label="Puntos de golpe"></progress>
+  </div>
+  <form class="health-controls" id="health">
+    <label>PG a aplicar<input name="amount" type="number" inputmode="numeric" required min="1" max="999" value="1"></label>
+    <button class="primary" name="change" value="-1">Recibir daño</button>
+    <button name="change" value="1">Curar</button>
+  </form>
+</div>
 <nav aria-label="Secciones">
   <button data-tab="combat">Combate</button><button data-tab="sheet">Personaje</button>
   <button data-tab="weapons">Armas</button><button data-tab="pack">Inventario</button><button data-tab="journal">Diario</button>
 </nav>
-<main id="page"></main>
+<main id="page" tabindex="-1"></main>
 <aside id="status" role="status"></aside>
 <script src="app.js" defer></script>
 </html>

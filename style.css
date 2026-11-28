@@ -24,7 +24,20 @@ aside:empty { padding: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem; }
 .row > label { flex: 1 1 7rem; margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .45rem; }
-.health { font: bold 2.5rem Georgia, serif; }
+.vitals { position: sticky; top: 0; z-index: 2; max-width: 48rem; margin: auto; padding: .65rem 1rem; background: #ffedc8; border-bottom: 2px solid #9c7547; }
+.vitals-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .5rem; }
+.vitals-summary strong { font: bold 1.35rem Georgia, serif; }
+.vitals-summary span { font-size: .86rem; }
+.vitals-summary progress { height: .55rem; }
+.health-controls { display: grid; grid-template-columns: minmax(4rem, 1fr) auto auto; align-items: end; gap: .4rem; }
+.health-controls label { margin: 0; font-size: .8rem; }
+.health-controls input { display: block; font-size: 1rem; }
+.abilities { grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); }
+.ability-card { display: grid; gap: .35rem; text-align: center; padding: .5rem; border: 1px solid #c5a879; border-radius: .35rem; }
+.ability-card h3 { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
+.skill-roll { display: flex; align-items: center; justify-content: space-between; gap: .3rem; text-align: start; }
+html { scroll-padding-top: 8rem; scroll-padding-bottom: 7rem; }
+main:focus { outline: none; }
 progress { width: 100%; accent-color: #703723; }
 summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 li { margin-block: .45rem; overflow-wrap: anywhere; }
