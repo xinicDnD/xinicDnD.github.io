@@ -8,4 +8,6 @@ La ficha de papel aporta las dagas, la ballesta, los atributos, las competencias
 
 El retrato usa la ilustración de Hernán. Cambia el arma equipada desde **Armas**, la armadura desde **Inventario** y el nivel desde **Personaje**.
 
+El diario es de lectura. Para añadir o actualizar una jornada, edita `journal.js` y publica los cambios en GitHub Pages.
+
 Consulta las [reglas básicas de 2024](https://www.dndbeyond.com/sources/dnd/br-2024).

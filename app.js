@@ -287,7 +287,7 @@ const views = {
     <details><summary>Añadir arma</summary>${weaponForm({ name: '', attack: 0, damage: '', eligible: false }, -1)}</details>`,
   pack: () => `<section><h2>Inventario</h2><label>Objetos accesibles y equipados<textarea data-note="pack" placeholder="Añade tus objetos">${escape(state.pack)}</textarea></label></section>
     ${profileForm('equipment', 'Armadura, monedas y tesoro')}`,
-  journal: () => `<section><h2>Diario de aventuras</h2><label>Sesiones y pistas<textarea data-note="notes">${escape(state.notes)}</textarea></label></section>
+  journal: () => `${journalEntry(escape)}
     <section><h2>Copias de seguridad</h2><p>La ficha se guarda en este navegador. Exporta un archivo para llevarla a otro dispositivo.</p>
     ${action('export', 'Exportar ficha')}<label>Importar ficha JSON<input type="file" id="import" accept=".json,application/json"></label></section>${history()}`
 };
@@ -477,6 +477,17 @@ page.addEventListener('change', async event => {
 });
 
 page.addEventListener('click', event => {
+  const journalButton = event.target.closest('[data-journal-step]');
+  if (journalButton && tab === 'journal') {
+    const step = Number(journalButton.dataset.journalStep);
+    journalPage = Math.max(0, Math.min(journalDays.length - 1, journalPage + step));
+    const book = page.querySelector('.journal-book');
+    book.outerHTML = journalEntry(escape);
+    const replacement = page.querySelector('.journal-book');
+    const next = replacement.querySelector(`[data-journal-step="${step}"]:enabled`);
+    (next || replacement.querySelector('h3')).focus({ preventScroll: true });
+    return;
+  }
   const shortcut = event.target.closest('[data-go]');
   if (shortcut) {
     navigate(shortcut.dataset.go);
